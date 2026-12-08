@@ -2,7 +2,7 @@ services:
   - type: web
     name: deutsch-api
     runtime: node
-    plan: starter
+    plan: free
     rootDir: server
     buildCommand: npm ci --include=dev && npm run build
     preDeployCommand: npm run migrate

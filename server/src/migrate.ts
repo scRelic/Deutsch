@@ -1,11 +1,11 @@
-import 'dotenv/config'
+import './env.ts'
 import { createHash } from 'node:crypto'
 import { readFile, readdir } from 'node:fs/promises'
-import { loadConfig } from './config.ts'
+import { loadMigrationConfig } from './config.ts'
 import { createPool } from './db.ts'
 
 async function migrate() {
-  const config = loadConfig({ ...process.env, DATABASE_URL: process.env.MIGRATION_DATABASE_URL || process.env.DATABASE_URL })
+  const config = loadMigrationConfig()
   const pool = createPool(config)
   try {
     const client = await pool.connect()

@@ -1,4 +1,4 @@
-import 'dotenv/config'
+import './env.ts'
 import { createApp } from './app.ts'
 import { loadConfig } from './config.ts'
 import { createPool } from './db.ts'

@@ -4,7 +4,7 @@
 
 ## Подключение Neon
 
-1. Создайте отдельную базу или ветку в Neon и скопируйте прямую строку подключения из **Connect**. Укажите её в server/.env как DATABASE_URL, заменив sslmode=require на sslmode=verify-full. Остальные параметры Neon, включая channel_binding, сохраните.
+1. Создайте отдельную базу или ветку в Neon и скопируйте строку подключения из **Connect**. Укажите её в server/.env как DATABASE_URL. Для Neon сервер приводит sslmode=require к sslmode=verify-full и сохраняет остальные параметры, включая channel_binding.
 2. Скопируйте .env.example в .env. Сгенерируйте BETTER_AUTH_SECRET командой ниже и сохраните его в .env. В BETTER_AUTH_URL укажите origin API, а в TRUSTED_ORIGINS перечислите разрешённые origins через запятую. Укажите origins без пути и завершающего слеша.
 3. Из папки server выполните установку, сборку, миграцию и запуск.
 

@@ -1,9 +1,11 @@
 import pg, { type PoolClient } from 'pg'
 import type { Config } from './config.ts'
 
-export function createPool(config: Config) {
+export function createPool(config: Pick<Config, 'DATABASE_URL'>) {
+  const binding = new URL(config.DATABASE_URL).searchParams.get('channel_binding')
   const pool = new pg.Pool({
     connectionString: config.DATABASE_URL,
+    enableChannelBinding: binding === 'require' || binding === 'prefer',
     max: 10,
     connectionTimeoutMillis: 5000,
     query_timeout: 10000,

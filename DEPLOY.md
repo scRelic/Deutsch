@@ -10,14 +10,16 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 
 ## 2. Render и Neon
 
-Создайте Blueprint из корневого [render.yaml](render.yaml). Он использует Node 24, корень `server/`, проверку `/api/health` и платный план Starter для pre-deploy команды миграций. Параметр PORT предоставляет Render. [Render Blueprint](https://render.com/docs/blueprint-spec)
+Создайте Blueprint из корневого [render.yaml](render.yaml). Он использует Node 24, корень `server/`, проверку `/api/health` и план Free. Команда запуска применяет миграции перед стартом API. Параметр PORT предоставляет Render. [Render Blueprint](https://render.com/docs/blueprint-spec)
 
 Укажите переменные в настройках Render.
 
 | Имя | Значение |
 | --- | --- |
-| `DATABASE_URL` | Строка существующей Neon PostgreSQL с `sslmode=verify-full` |
-| `MIGRATION_DATABASE_URL` | Необязательная прямая строка Neon с правами DDL и `sslmode=verify-full`. По умолчанию используется DATABASE_URL |
+| `DATABASE_URL` | Строка существующей Neon PostgreSQL из Connect. Поддерживаются direct и pooled URL |
+| `MIGRATION_DATABASE_URL` | Необязательная прямая строка Neon с правами DDL. Если переменная пустая, используется DATABASE_URL |
+
+Стандартный Neon URL с `sslmode=require` автоматически приводится к `verify-full` с проверкой сертификата и имени сервера. Параметр `channel_binding` сохраняется. В production сервер читает переменные Render без загрузки локального .env.
 | `BETTER_AUTH_URL` | Постоянный HTTPS-origin frontend |
 | `BETTER_AUTH_SECRET` | Первый сгенерированный секрет |
 | `DEPLOY_PROXY_SECRET` | Второй сгенерированный секрет |

@@ -4,9 +4,9 @@
   "installCommand": "npm ci --include=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "functions": { "api/_proxy.js": { "maxDuration": 30, "supportsCancellation": true } },
+  "functions": { "api/proxy.js": { "maxDuration": 30, "supportsCancellation": true } },
   "rewrites": [
-    { "source": "/api/:__deutsch_path((?!_proxy$).+)", "destination": "/api/_proxy?__deutsch_path=:__deutsch_path" },
+    { "source": "/api/:__deutsch_path((?!proxy/?$).+)", "destination": "/api/proxy?__deutsch_path=:__deutsch_path" },
     { "source": "/study/:path*", "destination": "/index.html" },
     { "source": "/:page(dictionary|statistics|settings|login|register)", "destination": "/index.html" }
   ],

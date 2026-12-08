@@ -10,6 +10,7 @@ const responseHeaders = [
   'access-control-allow-headers', 'access-control-max-age',
 ]
 const methods = new Set(['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
+const proxyPath = '/api/proxy'
 const noCache = {
   'Cache-Control': 'private, no-store',
   'CDN-Cache-Control': 'no-store',
@@ -41,11 +42,13 @@ export async function forwardApi(request, env = process.env, fetchUpstream = fet
   if (!methods.has(request.method)) return failure(405, 'METHOD_NOT_ALLOWED')
 
   const rewritten = incoming.searchParams.getAll('__deutsch_path')
-  const path = incoming.pathname === '/api/_proxy' && rewritten.length === 1
+  const isProxy = incoming.pathname === proxyPath || incoming.pathname === `${proxyPath}/`
+  const path = isProxy && rewritten.length === 1
     ? rewritten[0]
-    : incoming.pathname === '/api/_proxy' ? '' : incoming.pathname.slice('/api/'.length)
+    : isProxy ? '' : incoming.pathname.slice('/api/'.length)
   // Only literal API path segments may cross the proxy boundary. Query values remain query values.
-  if (!incoming.pathname.startsWith('/api/') || !/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/?$/u.test(path) || path === '_proxy') {
+  if (!incoming.pathname.startsWith('/api/') || !/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/?$/u.test(path)
+    || path === 'proxy' || path === 'proxy/') {
     return failure(404, 'NOT_FOUND')
   }
   incoming.searchParams.delete('__deutsch_path')

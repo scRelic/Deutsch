@@ -5,8 +5,7 @@ services:
     plan: free
     rootDir: server
     buildCommand: npm ci --include=dev && npm run build
-    preDeployCommand: npm run migrate
-    startCommand: npm start
+    startCommand: npm run migrate && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION

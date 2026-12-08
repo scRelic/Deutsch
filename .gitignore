@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+.vercel/
+*.local
+/.env
+/.env.*
+!/.env.example
+!/.env.production.example
